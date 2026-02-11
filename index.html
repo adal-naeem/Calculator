@@ -4,32 +4,81 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculator</title>
-</head>
-<style>
-  #calculator{
-    height: 340px;
-    width: 200px;
-    border: 1px solid rgb(131, 129, 129);
-    border-radius: 5px;
-  }
-  #display{
-    border: 1px solid rgb(131, 129, 129);
-    border-radius: 2px;
-    margin-left: 16px;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    width: 80%;
-    height: 20px
-  }
-  #button-container{
+</head><style>
+  body {
+    background: #0f172a; /* Dark background */
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
   }
-  .button{
-    height: 45px;
-    width: 45px;
-    margin: 3px;
+
+  #calculator {
+    background: rgba(30, 41, 59, 0.7); /* Glass effect */
+    backdrop-filter: blur(10px);
+    width: 280px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  #display {
+    width: 100%;
+    height: 60px;
+    background: #0f172a;
+    border: none;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    color: #38bdf8; /* Light blue text */
+    text-align: right;
+    padding: 0 15px;
+    font-size: 24px;
+    box-sizing: border-box;
+    outline: none;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  #button-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 buttons in a row */
+    gap: 10px;
+  }
+
+  .button {
+    height: 55px;
+    border: none;
+    border-radius: 12px;
+    background: #1e293b;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .button:hover {
+    background: #334155;
+    transform: translateY(-2px);
+  }
+
+  .button:active {
+    transform: translateY(0px);
+  }
+
+  /* Special Colors for Operators */
+  .button:nth-child(4n), .button:nth-child(1) {
+    color: #38bdf8; 
+    background: rgba(56, 189, 248, 0.1);
+  }
+
+  /* Equal Button Style */
+  .button:nth-last-child(4) {
+    background: #38bdf8;
+    color: #0f172a;
+    grid-column: span 1;
   }
 </style>
 <body>
@@ -61,21 +110,17 @@
       document.querySelector('#display').value=CurrentValue
       ">3</button>
       <button class="button" onclick="
-      CurrentValue=CurrentValue+'-';
-      document.querySelector('#display').value=CurrentValue
-      ">-</button>
-      <button class="button" onclick="
       CurrentValue=CurrentValue+'5';
       document.querySelector('#display').value=CurrentValue
       ">5</button>
       <button class="button" onclick="
+      CurrentValue=CurrentValue+'-';
+      document.querySelector('#display').value=CurrentValue
+      ">-</button>
+      <button class="button" onclick="
       CurrentValue=CurrentValue+'6';
       document.querySelector('#display').value=CurrentValue
       ">6</button>
-      <button class="button" onclick="
-      CurrentValue=CurrentValue+'*';
-      document.querySelector('#display').value=CurrentValue
-      ">*</button>
       <button class="button" onclick="
       CurrentValue=CurrentValue+'7';
       document.querySelector('#display').value=CurrentValue
@@ -85,14 +130,13 @@
       document.querySelector('#display').value=CurrentValue
       ">8</button>
       <button class="button" onclick="
-      CurrentValue=CurrentValue+'/';
+      CurrentValue=CurrentValue+'*';
       document.querySelector('#display').value=CurrentValue
-      ">/</button>
+      ">*</button>
       <button class="button" onclick="
-      /* or result=eval(CurrentValue); CurrentValue=result; */
-      CurrentValue=eval(CurrentValue); 
+      CurrentValue=CurrentValue+'.';
       document.querySelector('#display').value=CurrentValue
-      ">=</button>
+      ">.</button>
       <button class="button" onclick="
       CurrentValue=CurrentValue+'9';
       document.querySelector('#display').value=CurrentValue
@@ -102,9 +146,14 @@
       document.querySelector('#display').value=CurrentValue
       ">0</button>
       <button class="button" onclick="
-      CurrentValue=CurrentValue+'.';
+      CurrentValue=CurrentValue+'/';
       document.querySelector('#display').value=CurrentValue
-      ">.</button>
+      ">/</button>
+      <button class="button" onclick="
+      /* or result=eval(CurrentValue); CurrentValue=result; */
+      CurrentValue=eval(CurrentValue); 
+      document.querySelector('#display').value=CurrentValue
+      ">=</button>
     </div>
     <script>
       let CurrentValue = '';
